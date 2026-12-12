@@ -19,8 +19,6 @@ from .options_flow import SmartIrrigationOptionsFlowHandler
 class SmartIrrigationConfigFlow(config_entries.ConfigFlow, domain=const.DOMAIN):
     """Config flow for SmartIrrigation."""
 
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_POLL
-
     def __init__(self) -> None:
         """Initialize the SmartIrrigationConfigFlow instance."""
         self._errors = {}
