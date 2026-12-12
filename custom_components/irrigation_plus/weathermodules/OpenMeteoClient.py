@@ -432,9 +432,9 @@ class OpenMeteoClient:
                 return None, None
             tz_offset_h = doc.get("utc_offset_seconds", 0) / 3600.0
             # 'time' entries are local (timezone=auto in the request URL).
-            now_local = datetime.datetime.utcnow() + datetime.timedelta(
-                hours=tz_offset_h
-            )
+            now_local = datetime.datetime.now(datetime.UTC).replace(
+                tzinfo=None
+            ) + datetime.timedelta(hours=tz_offset_h)
 
             temp = hourly.get("temperature_2m", [])
             rh = hourly.get("relative_humidity_2m", [])

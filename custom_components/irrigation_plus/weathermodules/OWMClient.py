@@ -266,10 +266,12 @@ class OWMClient:  # pylint: disable=invalid-name
                     )
                     return None
 
-                today = datetime.datetime.utcnow().date()
+                today = datetime.datetime.now(datetime.UTC).date()
                 daily_buckets: dict = {}
                 for entry in entries:
-                    day = datetime.datetime.utcfromtimestamp(entry["dt"]).date()
+                    day = datetime.datetime.fromtimestamp(
+                        entry["dt"], datetime.UTC
+                    ).date()
                     if day == today:
                         continue
                     daily_buckets.setdefault(day, []).append(entry)
