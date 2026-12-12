@@ -47,9 +47,14 @@ def _row(stamp, fields):
     return {const.RETRIEVED_AT: stamp, **fields}
 
 
-def _local_tz_offset_h():
-    """The offset the calculation derives, so expectations track the code."""
-    offset = dt_util.now().utcoffset()
+def _local_tz_offset_h(at):
+    """The offset the calculation derives for the window starting at ``at``.
+
+    The calculation prices each hourly row at the row's OWN offset, so the
+    expectation must take the window's offset, not today's: with ``now()`` the
+    test failed on every run between the autumn and spring DST changes.
+    """
+    offset = at.replace(tzinfo=dt_util.DEFAULT_TIME_ZONE).utcoffset()
     return offset.total_seconds() / 3600.0 if offset else 0.0
 
 
@@ -435,7 +440,7 @@ class TestThroughCalculateModule:
 
         rows = build_hourly_rows(readings, T0, {}, now=now)
         assert len(rows) == 12
-        expected = sum(eto_hourly_series(rows, LAT, LON, _local_tz_offset_h(), ELEV))
+        expected = sum(eto_hourly_series(rows, LAT, LON, _local_tz_offset_h(T0), ELEV))
         assert expected > 0
         assert data[const.ZONE_DELTA] == pytest.approx(-expected, abs=1e-9)
         # hour_multiplier is 0.5 over this window, and the daily form would have
