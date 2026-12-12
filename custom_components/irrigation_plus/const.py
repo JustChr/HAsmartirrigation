@@ -5,7 +5,7 @@ class SmartIrrigationError(Exception):
     """Exception raised for errors in the Irrigation Plus integration."""
 
 
-VERSION = "v2026.10.07"
+VERSION = "v2026.12.01"
 NAME = "Irrigation Plus"
 MANUFACTURER = "@JustChr"
 
